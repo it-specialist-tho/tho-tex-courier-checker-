@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>প্রতারক চিনুন | THO TEX - স্মার্ট কুরিয়ার ভেরিফিকেশন</title>
+    <meta name="description" content="বাংলাদেশের সকল কুরিয়ারের রিপোর্ট দিয়ে প্রতারক ও পার্সেল রিটার্ন করা কাস্টমার শনাক্ত করুন। THO TEX এর বিশেষ ফ্রড ডিটেক্টর প্যানেল।">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="icon" type="image/jpeg" sizes="192x192" href="assets/tho-tex-logo.jpg">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/tho-tex-logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=SF+Pro+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #F5F5F7;
+            --bg-card: rgba(255, 255, 255, 0.85);
+            --bg-card-solid: #FFFFFF;
+            --text-primary: #1D1D1F;
+            --text-secondary: #86868B;
+            --text-tertiary: #A1A1A6;
+            --apple-blue: #0071E3;
+            --apple-blue-hover: #0077ED;
+            --apple-green: #34C759;
+            --apple-green-bg: rgba(52, 199, 89, 0.12);
+            --apple-orange: #FF9500;
+            --apple-orange-bg: rgba(255, 149, 0, 0.12);
+            --apple-red: #FF3B30;
+            --apple-red-bg: rgba(255, 59, 48, 0.12);
+            --bkash-pink: #E2136E;
+            --bkash-pink-bg: rgba(226, 19, 110, 0.08);
+            --border-color: rgba(0, 0, 0, 0.08);
+            --border-focus: rgba(0, 113, 227, 0.4);
+            --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06);
+            --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.09);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --blur-val: blur(24px);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #000000;
+            --bg-card: rgba(28, 28, 30, 0.82);
+            --bg-card-solid: #1C1C1E;
+            --text-primary: #F5F5F7;
+            --text-secondary: #A1A1A6;
+            --text-tertiary: #6E6E73;
+            --border-color: rgba(255, 255, 255, 0.12);
+            --border-focus: rgba(0, 113, 227, 0.6);
+            --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.3);
+            --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+            --shadow-elevated: 0 20px 48px rgba(0, 0, 0, 0.6);
+            --apple-green-bg: rgba(52, 199, 89, 0.2);
+            --apple-orange-bg: rgba(255, 149, 0, 0.2);
+            --apple-red-bg: rgba(255, 59, 48, 0.22);
+            --bkash-pink-bg: rgba(226, 19, 110, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Ambient Apple Glow */
+        .ambient-glow {
+            position: fixed;
+            top: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.12) 0%, rgba(226, 19, 110, 0.06) 45%, rgba(0,0,0,0) 70%);
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(60px);
+        }
+
+        [data-theme="dark"] .ambient-glow {
+            background: radial-gradient(circle, rgba(0, 113, 227, 0.2) 0%, rgba(226, 19, 110, 0.12) 45%, rgba(0,0,0,0) 70%);
+        }
+
+        /* Top Bar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: var(--blur-val);
+            -webkit-backdrop-filter: var(--blur-val);
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .header-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .brand-logo-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #ffffff;
+            border: 1.5px solid var(--border-color);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .brand-logo-img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 18px rgba(0, 113, 227, 0.25);
+        }
+
+        .hero-logo-box {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: #ffffff;
+            padding: 4px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-logo-box:hover {
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        .hero-logo-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
+            object-fit: cover;
+        }
+
+        [data-theme="dark"] .hero-logo-box {
+            background: #1C1C1E;
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            line-height: 1.15;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-tag {
+            font-size: 10px;
+            background: var(--apple-blue);
+            color: #fff;
+            padding: 1px 7px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle-btn, .audio-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .theme-toggle-btn:hover, .audio-toggle-btn:hover {
+            background: rgba(0, 0, 0, 0.05);
+            transform: scale(1.05);
+        }
+
+        [data-theme="dark"] .theme-toggle-btn:hover,
+        [data-theme="dark"] .audio-toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            max-width: 1080px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 20px 60px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Header */
+        .hero-section {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            border: 1px solid var(--border-color);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--apple-green);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(52, 199, 89, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(52, 199, 89, 0); }
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 700;
+            letter-spacing: -1.2px;
+            line-height: 1.15;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--text-primary) 30%, var(--apple-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 17px;
+            color: var(--text-secondary);
+            max-width: 620px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        /* Search Bar Apple Design */
+        .search-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            -webkit-backdrop-filter: var(--blur-val);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+            max-width: 680px;
+            margin: 0 auto 24px auto;
+            transition: all 0.3s ease;
+        }
+
+        .search-card:focus-within {
+            box-shadow: var(--shadow-elevated);
+            border-color: var(--border-focus);
+            transform: translateY(-2px);
+        }
+
+        .search-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .bd-flag-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-primary);
+            padding: 8px 12px;
+            border-radius: var(--radius-md);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+            user-select: none;
+        }
+
+        .phone-input {
+            flex: 1;
+            font-family: inherit;
+            font-size: 20px;
+            font-weight: 600;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            min-width: 0;
+        }
+
+        .phone-input::placeholder {
+            color: var(--text-tertiary);
+            font-weight: 400;
+            letter-spacing: normal;
+        }
+
+        .input-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .clear-btn, .paste-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .clear-btn:hover, .paste-btn:hover {
+            color: var(--text-primary);
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        [data-theme="dark"] .clear-btn:hover,
+        [data-theme="dark"] .paste-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .submit-btn {
+            background: var(--apple-blue);
+            color: #ffffff;
+            border: none;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 12px 24px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 14px rgba(0, 113, 227, 0.3);
+            flex-shrink: 0;
+        }
+
+        .submit-btn:hover {
+            background: var(--apple-blue-hover);
+            transform: scale(1.02);
+            box-shadow: 0 6px 18px rgba(0, 113, 227, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Demo / Quick Test Chips */
+        .quick-chips-wrapper {
+            max-width: 680px;
+            margin: 0 auto 35px auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .chip-label {
+            font-size: 13px;
+            color: var(--text-tertiary);
+            margin-right: 4px;
+        }
+
+        .test-chip {
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            border: 1px solid var(--border-color);
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .test-chip:hover {
+            background: var(--bg-card-solid);
+            color: var(--text-primary);
+            border-color: var(--apple-blue);
+            transform: translateY(-1px);
+        }
+
+        /* Recent searches */
+        .recent-searches {
+            max-width: 680px;
+            margin: -20px auto 30px auto;
+            display: none;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .recent-item {
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.04);
+            color: var(--text-secondary);
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        [data-theme="dark"] .recent-item {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .recent-item:hover {
+            color: var(--apple-blue);
+            background: rgba(0, 113, 227, 0.1);
+        }
+
+        /* Result Section */
+        #result-section {
+            display: none;
+            animation: appleFadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes appleFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Dynamic Island / Risk Hero Banner */
+        .verdict-banner {
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .verdict-banner::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background: var(--banner-accent, var(--apple-blue));
+        }
+
+        .verdict-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .verdict-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 700;
+            background: var(--banner-bg, rgba(0, 113, 227, 0.1));
+            color: var(--banner-accent, var(--apple-blue));
+        }
+
+        .checked-phone-tag {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .verdict-headline {
+            font-size: 26px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .verdict-fun-quote {
+            font-size: 17px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            line-height: 1.45;
+        }
+
+        /* 40%+ Cancellation / Bkash Advance 500 Tk Alert Box */
+        .bkash-advance-alert {
+            display: none;
+            background: var(--bkash-pink-bg);
+            border: 1.5px solid var(--bkash-pink);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 12px 36px rgba(226, 19, 110, 0.15);
+            animation: pulseAlert 2.5s infinite;
+        }
+
+        @keyframes pulseAlert {
+            0% { box-shadow: 0 0 0 0 rgba(226, 19, 110, 0.25); }
+            70% { box-shadow: 0 0 0 12px rgba(226, 19, 110, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(226, 19, 110, 0); }
+        }
+
+        .bkash-alert-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .bkash-icon-box {
+            width: 48px;
+            height: 48px;
+            background: var(--bkash-pink);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(226, 19, 110, 0.35);
+        }
+
+        .bkash-alert-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--bkash-pink);
+            line-height: 1.2;
+        }
+
+        .bkash-alert-desc {
+            font-size: 15px;
+            color: var(--text-primary);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .bkash-copy-box {
+            background: var(--bg-card-solid);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .bkash-text-preview {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-family: inherit;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .bkash-copy-btn {
+            background: var(--bkash-pink);
+            color: white;
+            border: none;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(226, 19, 110, 0.3);
+        }
+
+        .bkash-copy-btn:hover {
+            opacity: 0.92;
+            transform: scale(1.02);
+        }
+
+        .merchant-number-input {
+            width: 100%;
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .merchant-number-input input {
+            font-family: inherit;
+            font-size: 13px;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card-solid);
+            color: var(--text-primary);
+            outline: none;
+            width: 220px;
+        }
+
+        /* Summary Stats Cards Grid (Apple Health Style) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .stat-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .stat-sub {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            font-weight: 500;
+        }
+
+        /* Progress ring or mini bar */
+        .stat-bar-track {
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: var(--radius-full);
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .stat-bar-track {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Couriers Section */
+        .section-title-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .courier-count-badge {
+            font-size: 12px;
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--apple-blue);
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .action-btns-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-tool-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .action-tool-btn:hover {
+            background: var(--bg-card-solid);
+            color: var(--text-primary);
+            border-color: var(--apple-blue);
+        }
+
+        /* Couriers Grid */
+        .courier-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 16px;
+            margin-bottom: 35px;
+        }
+
+        .courier-card {
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .courier-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-elevated);
+            border-color: rgba(0, 113, 227, 0.3);
+        }
+
+        .courier-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .courier-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .courier-logo-wrap {
+            width: 44px;
+            height: 44px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .courier-logo-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .courier-name {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .courier-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+        }
+
+        .badge-success {
+            background: var(--apple-green-bg);
+            color: var(--apple-green);
+        }
+
+        .badge-danger {
+            background: var(--apple-red-bg);
+            color: var(--apple-red);
+        }
+
+        .badge-neutral {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-tertiary);
+        }
+
+        [data-theme="dark"] .badge-neutral {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .courier-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.025);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        [data-theme="dark"] .courier-stats-row {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .c-stat-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .c-stat-val {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .c-val-total { color: var(--text-primary); }
+        .c-val-success { color: var(--apple-green); }
+        .c-val-cancel { color: var(--apple-red); }
+
+        .courier-progress-wrap {
+            margin-top: 4px;
+        }
+
+        .c-progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .c-ratio-text {
+            color: var(--apple-blue);
+        }
+
+        .courier-progress-bar {
+            height: 7px;
+            background: rgba(0, 0, 0, 0.06);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            display: flex;
+        }
+
+        [data-theme="dark"] .courier-progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .c-bar-success {
+            background: var(--apple-green);
+            height: 100%;
+            transition: width 0.8s ease;
+        }
+
+        .c-bar-cancel {
+            background: var(--apple-red);
+            height: 100%;
+            transition: width 0.8s ease;
+        }
+
+        /* Reports Section */
+        .reports-container {
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 40px;
+        }
+
+        .report-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .report-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--apple-red-bg);
+            color: var(--apple-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .report-content {
+            flex: 1;
+        }
+
+        .report-meta-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .report-courier-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        .report-date {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        .report-reporter {
+            font-size: 12px;
+            background: rgba(255, 59, 48, 0.1);
+            color: var(--apple-red);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+        }
+
+        .report-desc {
+            font-size: 14px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state-icon {
+            font-size: 54px;
+            margin-bottom: 14px;
+            opacity: 0.8;
+        }
+
+        /* Error Banner */
+        .error-card {
+            display: none;
+            background: var(--apple-red-bg);
+            border: 1px solid var(--apple-red);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            color: var(--apple-red);
+            font-weight: 500;
+            font-size: 15px;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(29, 29, 31, 0.9);
+            backdrop-filter: var(--blur-val);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: var(--radius-full);
+            font-size: 14px;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            z-index: 1000;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Footer Apple Design */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: var(--bg-card);
+            backdrop-filter: var(--blur-val);
+            margin-top: auto;
+            padding: 28px 20px;
+            text-align: center;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .footer-content {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-credit {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 16px;
+            letter-spacing: -0.2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-badge {
+            background: linear-gradient(135deg, #1D1D1F 0%, #0071E3 100%);
+            color: white;
+            padding: 2px 10px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        [data-theme="dark"] .footer-badge {
+            background: linear-gradient(135deg, #0071E3 0%, #E2136E 100%);
+        }
+
+        .footer-sub {
+            font-size: 13px;
+            color: var(--text-tertiary);
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 680px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            .hero-subtitle {
+                font-size: 15px;
+            }
+            .search-input-wrapper {
+                flex-wrap: wrap;
+            }
+            .bd-flag-badge {
+                order: 1;
+            }
+            .phone-input {
+                order: 2;
+                width: calc(100% - 90px);
+                font-size: 18px;
+            }
+            .submit-btn {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 6px;
+            }
+            .verdict-headline {
+                font-size: 21px;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .courier-grid {
+                grid-template-columns: 1fr;
+            }
+            .bkash-copy-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .bkash-copy-btn {
+                justify-content: center;
+            }
+            .merchant-number-input {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .merchant-number-input input {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="brand-badge" onclick="location.reload(); return false;">
+                <img src="assets/tho-tex-logo.jpg" alt="THO TEX Logo" class="brand-logo-img">
+                <div class="brand-text">
+                    <div class="brand-name">
+                        প্রতারক চিনুন
+                        <span class="brand-tag">THO TEX</span>
+                    </div>
+                    <div class="brand-sub">স্মার্ট কুরিয়ার ডিটেক্টর</div>
+                </div>
+            </a>
+            <div class="header-actions">
+                <button class="audio-toggle-btn" id="audioToggleBtn" title="অডিও সাউন্ড অন/অফ" onclick="toggleAudio()">
+                    <span id="audioIcon">🔔</span>
+                </button>
+                <button class="theme-toggle-btn" id="themeToggleBtn" title="ডার্ক/লাইট মোড" onclick="toggleTheme()">
+                    <span id="themeIcon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div style="display: flex; justify-content: center;">
+                <div class="hero-logo-box">
+                    <img src="assets/tho-tex-logo.jpg" alt="THO TEX" class="hero-logo-img">
+                </div>
+            </div>
+            <div class="hero-pill">
+                <span class="pulse-dot"></span>
+                <span>বাংলাদেশের সকল কুরিয়ার ইন্টিগ্রেশন লাইভ</span>
+            </div>
+            <h1 class="hero-title">প্রতারক কাস্টমার চিহ্নিত করুন</h1>
+            <p class="hero-subtitle">
+                মোবাইল নম্বর লিখুন—পাঠাও, রেডেক্স, স্টিডফাস্ট সহ সকল কুরিয়ারের ডেলিভারি রেকর্ড, সাকসেস রেট এবং ফ্রড রিপোর্ট এক ক্লিকেই জানুন।
+            </p>
+        </section>
+
+        <!-- Search Bar -->
+        <div class="search-card">
+            <form id="searchForm" onsubmit="handleSearch(event)">
+                <div class="search-input-wrapper">
+                    <div class="bd-flag-badge">
+                        <span>🇧🇩 +88</span>
+                    </div>
+                    <input 
+                        type="tel" 
+                        id="phoneInput" 
+                        class="phone-input" 
+                        placeholder="01XXXXXXXXX" 
+                        maxlength="14" 
+                        autocomplete="tel" 
+                        required
+                        autofocus
+                    >
+                    <div class="input-actions">
+                        <button type="button" class="paste-btn" id="pasteBtn" title="নম্বর পেস্ট করুন" onclick="handlePaste()">
+                            📋
+                        </button>
+                        <button type="button" class="clear-btn" id="clearBtn" title="মুছে ফেলুন" onclick="clearInput()" style="display:none;">
+                            ✕
+                        </button>
+                    </div>
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="btnText">যাচাই করুন</span>
+                        <div class="spinner" id="btnSpinner" style="display:none;"></div>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search Progress Status -->
+        <div id="searchStatus" style="display:none; max-width:680px; margin:-14px auto 24px auto; text-align:center; font-size:14px; color:var(--text-secondary); font-weight:500;">কুরিয়ার সার্ভার থেকে তথ্য আনা হচ্ছে, একটু অপেক্ষা করুন...</div>
+
+        <!-- Quick Test Chips -->
+        <div class="quick-chips-wrapper">
+            <span class="chip-label">কুইক টেস্ট:</span>
+            <button class="test-chip" onclick="loadDemo('fraud')">
+                🚨 বিপজ্জনক কাস্টমার (>৪০% ক্যান্সেল)
+            </button>
+            <button class="test-chip" onclick="loadDemo('vip')">
+                👑 খাঁটি সোনার বায়ার (৯৫% সাকসেস)
+            </button>
+            <button class="test-chip" onclick="loadDemo('warning')">
+                ⚠️ মাঝারি ঝুঁকি
+            </button>
+            <button class="test-chip" onclick="loadDemo('new')">
+                🐣 নতুন নম্বর
+            </button>
+        </div>
+
+        <!-- Recent Searches List -->
+        <div class="recent-searches" id="recentSearches"></div>
+
+        <!-- Error Card -->
+        <div class="error-card" id="errorCard">
+            <span>⚠️</span>
+            <span id="errorMessage">ত্রুটি ঘটেছে</span>
+        </div>
+
+        <!-- Result Section -->
+        <section id="result-section">
+
+            <!-- Verdict Hero Banner -->
+            <div class="verdict-banner" id="verdictBanner">
+                <div class="verdict-header">
+                    <div class="verdict-badge" id="verdictBadge">
+                        <span id="verdictIcon">⚡</span>
+                        <span id="verdictBadgeText">বিশ্লেষণ সমাপ্ত</span>
+                    </div>
+                    <div class="checked-phone-tag">
+                        <span>📱</span>
+                        <span id="checkedPhoneText">017XXXXXXXX</span>
+                    </div>
+                </div>
+                <h2 class="verdict-headline" id="verdictHeadline">কাস্টমার স্ট্যাটাস লোড হচ্ছে...</h2>
+                <p class="verdict-fun-quote" id="verdictFunQuote">মজাদার তথ্য প্রদর্শিত হবে...</p>
+            </div>
+
+            <!-- 40%+ Cancellation / Bkash Advance 500 Tk Alert Box -->
+            <div class="bkash-advance-alert" id="bkashAlert">
+                <div class="bkash-alert-top">
+                    <div class="bkash-icon-box">৳</div>
+                    <div>
+                        <div class="bkash-alert-title">🚨 বিশেষ সতর্কতা! কাস্টমারের ক্যান্সেল রেশিও ৪০% বা তার বেশি!</div>
+                        <div style="font-size: 13px; color: var(--bkash-pink); font-weight: 600; margin-top: 2px;">
+                            হাই রিস্ক কাস্টমার — পার্সেল রিটার্ন আসার তীব্র সম্ভাবনা!
+                        </div>
+                    </div>
+                </div>
+                <div class="bkash-alert-desc">
+                    এই গ্রাহক এর আগে একাধিক পার্সেল গ্রহণ করেননি। <strong>THO TEX পলিসি অনুযায়ী:</strong> পার্সেল প্যাক বা প্রেরণের পূর্বে অবশ্যই <strong>বিকাশে ৫০০/- টাকা অগ্রিম ডেলিভারি চার্জ</strong> গ্রহণ করুন। অগ্রিম টাকা না দিলে পার্সেল হোল্ডে রাখুন।
+                </div>
+                <div class="bkash-copy-box">
+                    <div class="bkash-text-preview" id="bkashMessageText">
+                        "প্রিয় গ্রাহক, THO TEX থেকে আপনার অর্ডারটি কনফার্ম করতে ডেলিভারি চার্জ বাবদ ৫০০/- টাকা অগ্রিম বিকাশ করতে হবে। বিকাশ পার্সোনাল: 01XXXXXXXXX। টাকা পাঠিয়ে লাস্ট ৩ ডিজিট জানান। ধন্যবাদ!"
+                    </div>
+                    <button class="bkash-copy-btn" onclick="copyBkashMessage()">
+                        <span>📋 মেসেজ কপি করুন</span>
+                    </button>
+                </div>
+                <div class="merchant-number-input">
+                    <span style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">আপনার বিকাশ নাম্বার সেট করুন:</span>
+                    <input type="tel" id="merchantBkashInput" placeholder="01XXXXXXXXX (আপনার বিকাশ)" oninput="updateBkashTemplate()">
+                </div>
+            </div>
+
+            <!-- Apple Health Style Metric Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">মোট পার্সেল</span>
+                        <div class="stat-icon" style="background: rgba(0, 113, 227, 0.1); color: var(--apple-blue);">📦</div>
+                    </div>
+                    <div class="stat-value" id="statTotal">0</div>
+                    <div class="stat-sub">সকল কুরিয়ার মিলিয়ে</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">সফল ডেলিভারি</span>
+                        <div class="stat-icon" style="background: var(--apple-green-bg); color: var(--apple-green);">✅</div>
+                    </div>
+                    <div class="stat-value" id="statSuccess" style="color: var(--apple-green);">0</div>
+                    <div class="stat-sub" id="statSuccessSub">গ্রাহক রিসিভ করেছেন</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">ক্যান্সেল / রিটার্ন</span>
+                        <div class="stat-icon" style="background: var(--apple-red-bg); color: var(--apple-red);">❌</div>
+                    </div>
+                    <div class="stat-value" id="statCancelled" style="color: var(--apple-red);">0</div>
+                    <div class="stat-sub" id="statCancelledSub">ফেরত পাঠিয়েছেন</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">সাকসেস রেশিও</span>
+                        <div class="stat-icon" style="background: rgba(175, 82, 222, 0.1); color: #AF52DE;">📊</div>
+                    </div>
+                    <div class="stat-value" id="statRatio">0%</div>
+                    <div class="stat-bar-track">
+                        <div class="stat-bar-fill" id="statRatioBar" style="width: 0%; background: var(--apple-green);"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">ক্যান্সেল রেশিও</span>
+                        <div class="stat-icon" style="background: var(--apple-red-bg); color: var(--apple-red);">📉</div>
+                    </div>
+                    <div class="stat-value" id="statCancelRatio" style="color: var(--apple-red);">0%</div>
+                    <div class="stat-bar-track">
+                        <div class="stat-bar-fill" id="statCancelRatioBar" style="width: 0%; background: var(--apple-red);"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span class="stat-label">ফ্রড কমপ্লেইন</span>
+                        <div class="stat-icon" style="background: rgba(255, 149, 0, 0.1); color: var(--apple-orange);">🚨</div>
+                    </div>
+                    <div class="stat-value" id="statReports" style="color: var(--apple-orange);">0</div>
+                    <div class="stat-sub">মার্চেন্ট অভিযোগ</div>
+                </div>
+            </div>
+
+            <!-- Courier Wise Details Section -->
+            <div class="section-title-wrap">
+                <h3 class="section-title">
+                    <span>কুরিয়ার ভিত্তিক রিপোর্ট ও মার্কিং</span>
+                    <span class="courier-count-badge" id="courierCountBadge">৭টি কুরিয়ার</span>
+                </h3>
+                <div class="action-btns-group">
+                    <button class="action-tool-btn" onclick="copyFullReportSummary()">
+                        <span>📋 রিপোর্ট কপি</span>
+                    </button>
+                    <button class="action-tool-btn" onclick="handlePrint()">
+                        <span>🖨️ প্রিন্ট</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid of Couriers -->
+            <div class="courier-grid" id="courierGrid">
+                <!-- Dynamically generated courier cards -->
+            </div>
+
+            <!-- Fraud / Merchant Reports Section -->
+            <div class="reports-container" id="reportsSection" style="display:none;">
+                <h3 class="section-title" style="margin-bottom: 16px;">
+                    <span style="color: var(--apple-red);">🚨 মার্চেন্ট ও কুরিয়ার ফ্রড রিপোর্ট</span>
+                    <span class="courier-count-badge" id="reportCountBadge" style="background: var(--apple-red-bg); color: var(--apple-red);">২টি রিপোর্ট</span>
+                </h3>
+                <div id="reportsList">
+                    <!-- Dynamic reports -->
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Apple-style Toast Notification -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">কপি হয়েছে!</span>
+    </div>
+
+    <!-- Footer Credit -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-credit">
+                বানিয়েছেঃ 
+                <span class="footer-badge" style="display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px;">
+                    <img src="assets/tho-tex-logo.jpg" alt="THO TEX" style="width: 20px; height: 20px; border-radius: 6px; object-fit: cover;">
+                    THO TEX
+                </span>
+            </div>
+            <div class="footer-sub">
+                প্রতারক গ্রাহক সনাক্তকরণ প্যানেল • সর্বস্বত্ব সংরক্ষিত © 2026 THO TEX
+            </div>
+        </div>
+    </footer>
+
+    <!-- Frontend Script -->
+    <script>
+        // State
+        let soundEnabled = true;
+        let lastResultData = null;
+        let merchantBkash = localStorage.getItem('tho_tex_merchant_bkash') || '';
+
+        // Audio Context for Apple-like synthesized chimes
+        let audioCtx = null;
+        function playChime(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'success') {
+                    // Apple-style pleasant high-pitch double chime
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, now); // D5
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'danger') {
+                    // Warning low-buzz alert
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.setValueAtTime(196, now + 0.15);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } else if (type === 'pop') {
+                    // Subtle tap sound
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                }
+            } catch (e) {
+                console.log('Audio chime not supported or muted');
+            }
+        }
+
+        // Initialize Theme & Sound
+        function initSettings() {
+            const savedTheme = localStorage.getItem('tho_tex_theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                document.getElementById('themeIcon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+            } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.getElementById('themeIcon').textContent = '☀️';
+            }
+
+            if (merchantBkash) {
+                const input = document.getElementById('merchantBkashInput');
+                if (input) input.value = merchantBkash;
+            }
+
+            loadRecentSearches();
+        }
+
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || 'light';
+            const next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('tho_tex_theme', next);
+            document.getElementById('themeIcon').textContent = next === 'dark' ? '☀️' : '🌙';
+            playChime('pop');
+        }
+
+        function toggleAudio() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('audioIcon').textContent = soundEnabled ? '🔔' : '🔕';
+            showToast(soundEnabled ? 'সাউন্ড চালু হয়েছে' : 'সাউন্ড বন্ধ করা হয়েছে');
+            if (soundEnabled) playChime('pop');
+        }
+
+        // Phone Input Handlers
+        const phoneInput = document.getElementById('phoneInput');
+        const clearBtn = document.getElementById('clearBtn');
+
+        phoneInput.addEventListener('input', function(e) {
+            let val = e.target.value.replace(/[^0-9]/g, '');
+            if (val.startsWith('880')) val = val.substring(2);
+            e.target.value = val;
+            clearBtn.style.display = val.length > 0 ? 'flex' : 'none';
+        });
+
+        function clearInput() {
+            phoneInput.value = '';
+            clearBtn.style.display = 'none';
+            phoneInput.focus();
+            playChime('pop');
+        }
+
+        async function handlePaste() {
+            let text = '';
+            try {
+                if (window.Android && typeof window.Android.getClipboardText === 'function') {
+                    text = window.Android.getClipboardText() || '';
+                } else {
+                    text = await navigator.clipboard.readText();
+                }
+            } catch (err) {
+                showToast('ক্লিপবোর্ড পড়া যায়নি — নম্বরটি হাতে লিখুন');
+                return;
+            }
+            if (text) {
+                let cleaned = text.replace(/[^0-9]/g, '');
+                if (cleaned.startsWith('880')) cleaned = cleaned.substring(2);
+                phoneInput.value = cleaned;
+                clearBtn.style.display = cleaned.length > 0 ? 'flex' : 'none';
+                showToast('নম্বর পেস্ট করা হয়েছে');
+                playChime('pop');
+            } else {
+                showToast('ক্লিপবোর্ডে কোনো নম্বর পাওয়া যায়নি');
+            }
+        }
+
+        // Search Execution
+        let searchInProgress = false;
+
+        function setSearchStatus(show) {
+            const el = document.getElementById('searchStatus');
+            if (el) el.style.display = show ? 'block' : 'none';
+        }
+
+        async function fetchCheck(phone, signal) {
+            const response = await fetch('api.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone: phone }),
+                signal: signal
+            });
+            if (response.ok) {
+                return await response.json();
+            }
+            const errJson = await response.json().catch(() => null);
+            if (errJson && errJson.message) {
+                throw new Error(errJson.message);
+            }
+            throw new Error(`সার্ভার স্ট্যাটাস: ${response.status}`);
+        }
+
+        async function handleSearch(e) {
+            if (e) e.preventDefault();
+            if (searchInProgress) return;
+            const phone = phoneInput.value.trim();
+
+            if (!phone || phone.length < 10) {
+                showError('দয়া করে একটি সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (যেমন: 017xxxxxxxx)');
+                return;
+            }
+
+            searchInProgress = true;
+            setLoading(true);
+            setSearchStatus(true);
+            hideError();
+
+            try {
+                let resData;
+                let lastError = null;
+                for (let attempt = 0; attempt < 2; attempt++) {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 30000);
+                    try {
+                        resData = await fetchCheck(phone, controller.signal);
+                        lastError = null;
+                        break;
+                    } catch (err) {
+                        lastError = err;
+                        if (attempt === 0 && (err.name === 'AbortError' || err instanceof TypeError)) {
+                            continue; // one automatic retry on timeout / network failure
+                        }
+                        throw err;
+                    } finally {
+                        clearTimeout(timer);
+                    }
+                }
+                if (lastError) throw lastError;
+                if (!resData || resData.status === 'error') {
+                    throw new Error((resData && resData.message) || 'কুরিয়ার রিপোর্ট পাওয়া যায়নি।');
+                }
+
+                saveRecentSearch(phone);
+                renderResults(resData);
+            } catch (err) {
+                console.error('Fetch error:', err);
+                const msg = err && err.name === 'AbortError'
+                    ? 'সার্ভার থেকে সাড়া পেতে দেরি হচ্ছে। ইন্টারনেট চেক করে আবার চেষ্টা করুন।'
+                    : (err.message || 'সার্ভার রেসপন্স করছে না। ইন্টারনেট সংযোগ চেক করুন।');
+                showError(msg);
+                playChime('danger');
+            } finally {
+                setLoading(false);
+                setSearchStatus(false);
+                searchInProgress = false;
+            }
+        }
+
+        // Demo test mode
+        async function loadDemo(type) {
+            setLoading(true);
+            setSearchStatus(true);
+            hideError();
+            try {
+                const dummyPhones = {
+                    'fraud': '01712999999',
+                    'vip': '01811888888',
+                    'warning': '01911777777',
+                    'new': '01600000000'
+                };
+                const phone = dummyPhones[type] || '01700000000';
+                phoneInput.value = phone;
+                clearBtn.style.display = 'flex';
+
+                const response = await fetch(`api.php?demo=${type}&phone=${phone}`);
+                if (!response.ok) throw new Error(`সার্ভার স্ট্যাটাস: ${response.status}`);
+                const resData = await response.json();
+                renderResults(resData);
+                saveRecentSearch(phone);
+            } catch (err) {
+                showError('ডেমো ডেটা লোড হতে পারেনি: ' + err.message);
+            } finally {
+                setLoading(false);
+                setSearchStatus(false);
+            }
+        }
+
+        // Render Results on UI
+        function renderResults(res) {
+            lastResultData = res;
+            const data = res.data || {};
+            const summary = data.summary || {
+                total_parcel: 0,
+                success_parcel: 0,
+                cancelled_parcel: 0,
+                success_ratio: 0
+            };
+            const reports = Array.isArray(res.reports) ? res.reports : [];
+            const phone = res.phone || phoneInput.value;
+
+            document.getElementById('checkedPhoneText').textContent = phone;
+
+            const total = Number(summary.total_parcel) || 0;
+            const success = Number(summary.success_parcel) || 0;
+            const cancelled = Number(summary.cancelled_parcel) || 0;
+            const successRatio = Number(summary.success_ratio) || (total > 0 ? Math.round((success / total) * 100) : 0);
+            const cancelRatio = total > 0 ? Math.round((cancelled / total) * 100) : 0;
+            const reportCount = reports.length;
+
+            // Fill Metrics
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statSuccess').textContent = success;
+            document.getElementById('statCancelled').textContent = cancelled;
+            document.getElementById('statRatio').textContent = successRatio + '%';
+            document.getElementById('statRatioBar').style.width = Math.min(successRatio, 100) + '%';
+            document.getElementById('statCancelRatio').textContent = cancelRatio + '%';
+            document.getElementById('statCancelRatioBar').style.width = Math.min(cancelRatio, 100) + '%';
+            document.getElementById('statReports').textContent = reportCount;
+
+            // Determine Risk & Verdict (with funny Bangladeshi remarks)
+            evaluateVerdict({
+                total,
+                success,
+                cancelled,
+                successRatio,
+                cancelRatio,
+                reportCount,
+                phone
+            });
+
+            // Handle 40%+ Cancellation Rule (Requirement: বিকাশ advance ৫০০ টাকা)
+            const bkashAlert = document.getElementById('bkashAlert');
+            if (cancelRatio >= 40 || (total > 0 && successRatio <= 60)) {
+                bkashAlert.style.display = 'block';
+                updateBkashTemplate();
+            } else {
+                bkashAlert.style.display = 'none';
+            }
+
+            // Render Couriers Grid
+            renderCourierGrid(data);
+
+            // Render Reports Section
+            renderReports(reports);
+
+            // Reveal Result Container with smooth scroll
+            const resultSection = document.getElementById('result-section');
+            resultSection.style.display = 'block';
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Fun Bengali Verdict & Personality Assessment
+        function evaluateVerdict({ total, success, cancelled, successRatio, cancelRatio, reportCount, phone }) {
+            const banner = document.getElementById('verdictBanner');
+            const badge = document.getElementById('verdictBadge');
+            const badgeText = document.getElementById('verdictBadgeText');
+            const icon = document.getElementById('verdictIcon');
+            const headline = document.getElementById('verdictHeadline');
+            const funQuote = document.getElementById('verdictFunQuote');
+
+            if (reportCount > 0) {
+                // Fraud reports on record!
+                banner.style.setProperty('--banner-accent', 'var(--apple-red)');
+                banner.style.setProperty('--banner-bg', 'var(--apple-red-bg)');
+                badgeText.textContent = 'চিহ্নিত প্রতারক / কুরিয়ার রিপোর্টপ্রাপ্ত';
+                icon.textContent = '🚨';
+                headline.textContent = 'সাবধান! এই নম্বরের বিরুদ্ধে প্রতারণার অভিযোগ রয়েছে!';
+                funQuote.innerHTML = 'মাথার ওপর সরাসরি লাল বাতি! বিভিন্ন কুরিয়ারে পার্সেল বুকিং দিয়ে উধাও হয়ে যাওয়া বা রিসিভ না করার সুস্পষ্ট রেকর্ড আছে। <strong>ভুলেও অগ্রিম পুরো টাকা ছাড়া পার্সেল পাঠাবেন না!</strong>';
+                playChime('danger');
+            } else if (total === 0) {
+                // New Number / Zero parcels
+                banner.style.setProperty('--banner-accent', 'var(--apple-blue)');
+                banner.style.setProperty('--banner-bg', 'rgba(0, 113, 227, 0.1)');
+                badgeText.textContent = 'নতুন নম্বর / কোনো হিস্ট্রি নেই';
+                icon.textContent = '🐣';
+                headline.textContent = 'একেবারে নতুন মুখ! নিষ্পাপ নাকি চালবাজ বোঝা যাচ্ছে না';
+                funQuote.innerHTML = 'কুরিয়ার সিস্টেমে এই নম্বরের কোনো অতীত ডেলিভারি হিস্ট্রি পাওয়া যায়নি। হতে পারে নতুন সিম বা প্রথমবার অনলাইন কেনাকাটা করছেন। ফোনে কথা বলে কনফার্ম হয়ে নিন।';
+                playChime('success');
+            } else if (cancelRatio >= 40 || successRatio <= 60) {
+                // High Cancel Rate (>= 40%)
+                banner.style.setProperty('--banner-accent', 'var(--apple-red)');
+                banner.style.setProperty('--banner-bg', 'var(--apple-red-bg)');
+                badgeText.textContent = 'বিপদ সংকেত! ক্যান্সেল রেশিও ৪০%+';
+                icon.textContent = '🛑';
+                headline.textContent = 'অর্ডার ক্যান্সেল স্পেশালিস্ট! পার্সেল পাঠালে রিটার্ন নিশ্চিত!';
+                funQuote.innerHTML = `সর্বনাশ! কাস্টমারের ক্যান্সেল রেট <strong>${cancelRatio}%</strong>! উনি অর্ডার দেন শখে আর ক্যান্সেল করেন রবে! <strong>বিকাশে ৫০০/- টাকা অগ্রিম পেমেন্ট ছাড়া পার্সেল প্যাকও করবেন না!</strong> 💸`;
+                playChime('danger');
+            } else if (cancelRatio >= 25 || successRatio < 75) {
+                // Moderate Risk
+                banner.style.setProperty('--banner-accent', 'var(--apple-orange)');
+                banner.style.setProperty('--banner-bg', 'var(--apple-orange-bg)');
+                badgeText.textContent = 'মাঝারি ঝুঁকি (নজর রাখুন)';
+                icon.textContent = '⚠️';
+                headline.textContent = 'বাতাস যেদিকে যায় কাস্টমার সেদিকে দোলে!';
+                funQuote.innerHTML = `সাকসেস রেট <strong>${successRatio}%</strong>, মোট ${total}টি পার্সেলের মধ্যে ${cancelled}টি বাতিল করেছেন। পার্সেল পাঠানোর আগে ফোনে কথা বলে সঠিক সাইজ ও ঠিকানা যাচাই করে নিন।`;
+                playChime('pop');
+            } else if (successRatio >= 90) {
+                // Super VIP Buyer
+                banner.style.setProperty('--banner-accent', 'var(--apple-green)');
+                banner.style.setProperty('--banner-bg', 'var(--apple-green-bg)');
+                badgeText.textContent = 'খাঁটি সোনার কাস্টমার (VIP)';
+                icon.textContent = '👑';
+                headline.textContent = 'জামাই আদরে ডেলিভারি দেন! খাঁটি সোনার বায়ার!';
+                funQuote.innerHTML = `অসাধারণ! সাকসেস রেট <strong>${successRatio}%</strong>! মোট ${total}টির মধ্যে ${success}টি পার্সেল সসম্মানে রিসিভ করেছেন। চোখ বন্ধ করে পার্সেল পাঠিয়ে দিন, পারলে সাথে চকলেট উপহার দিন! 🍫`;
+                playChime('success');
+            } else {
+                // Normal Good Buyer
+                banner.style.setProperty('--banner-accent', 'var(--apple-blue)');
+                banner.style.setProperty('--banner-bg', 'rgba(0, 113, 227, 0.1)');
+                badgeText.textContent = 'নিরাপদ কাস্টমার';
+                icon.textContent = '✅';
+                headline.textContent = 'ভালো বায়ার, পার্সেল পাঠিয়ে নিশ্চিন্ত থাকুন';
+                funQuote.innerHTML = `সাকসেস রেট <strong>${successRatio}%</strong>। কাস্টমারের পার্সেল রিসিভ করার অভ্যাস ভালো। ডেলিভারি নিশ্চিত করতে পারেন।`;
+                playChime('success');
+            }
+        }
+
+        // Render Courier Grid Cards with all photos & statistics
+        function renderCourierGrid(data) {
+            const grid = document.getElementById('courierGrid');
+            grid.innerHTML = '';
+
+            // Known Bangladeshi couriers list & logos
+            const defaultLogos = {
+                'pathao': 'https://api.bdcourier.com/c-logo/pathao-logo.png',
+                'steadfast': 'https://api.bdcourier.com/c-logo/steadfast-logo.png',
+                'redx': 'https://api.bdcourier.com/c-logo/redx-logo.png',
+                'paperfly': 'https://api.bdcourier.com/c-logo/paperfly-logo.png',
+                'carrybee': 'https://api.bdcourier.com/c-logo/carrybee-logo.webp',
+                'parceldex': 'https://api.bdcourier.com/c-logo/parceldex-logo.png',
+                'courrierfast': 'https://api.bdcourier.com/c-logo/courierfast-logo.png',
+                'sundarban': 'https://api.bdcourier.com/c-logo/sundarban-logo.png',
+                'e-courier': 'https://api.bdcourier.com/c-logo/ecourier-logo.png'
+            };
+
+            let courierCount = 0;
+
+            for (const [key, courier] of Object.entries(data)) {
+                if (key === 'summary') continue;
+                if (!courier || typeof courier !== 'object') continue;
+                courierCount++;
+
+                const name = courier.name || key.toUpperCase();
+                const logo = courier.logo || defaultLogos[key.toLowerCase()] || 'https://api.bdcourier.com/c-logo/steadfast-logo.png';
+                const total = Number(courier.total_parcel) || 0;
+                const success = Number(courier.success_parcel) || 0;
+                const cancelled = Number(courier.cancelled_parcel) || 0;
+                const ratio = Number(courier.success_ratio) || (total > 0 ? Math.round((success / total) * 100) : 0);
+
+                let badgeHtml = '';
+                if (total === 0) {
+                    badgeHtml = '<span class="courier-badge badge-neutral">কোনো হিস্ট্রি নেই</span>';
+                } else if (ratio >= 85) {
+                    badgeHtml = '<span class="courier-badge badge-success">সুপার সাকসেস 🌟</span>';
+                } else if (ratio <= 60) {
+                    badgeHtml = '<span class="courier-badge badge-danger">বেশি ক্যান্সেল ❌</span>';
+                } else {
+                    badgeHtml = '<span class="courier-badge badge-neutral">স্বাভাবিক 👍</span>';
+                }
+
+                const card = document.createElement('div');
+                card.className = 'courier-card';
+                card.innerHTML = `
+                    <div>
+                        <div class="courier-card-header">
+                            <div class="courier-brand">
+                                <div class="courier-logo-wrap">
+                                    <img src="${logo}" alt="${name} Logo" class="courier-logo-img" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'30\\' height=\\'30\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'%230071E3\\' stroke-width=\\'2\\'><path d=\\'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\\'/></svg>'">
+                                </div>
+                                <div class="courier-name">${name}</div>
+                            </div>
+                            ${badgeHtml}
+                        </div>
+
+                        <div class="courier-stats-row">
+                            <div>
+                                <div class="c-stat-label">মোট পার্সেল</div>
+                                <div class="c-stat-val c-val-total">${total}</div>
+                            </div>
+                            <div>
+                                <div class="c-stat-label">ডেলিভারি</div>
+                                <div class="c-stat-val c-val-success">${success}</div>
+                            </div>
+                            <div>
+                                <div class="c-stat-label">ক্যান্সেল</div>
+                                <div class="c-stat-val c-val-cancel">${cancelled}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="courier-progress-wrap">
+                        <div class="c-progress-meta">
+                            <span style="color: var(--text-secondary);">সাকসেস রেশিও</span>
+                            <span class="c-ratio-text">${ratio}%</span>
+                        </div>
+                        <div class="courier-progress-bar">
+                            <div class="c-bar-success" style="width: ${ratio}%"></div>
+                            <div class="c-bar-cancel" style="width: ${100 - ratio}%"></div>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+
+            document.getElementById('courierCountBadge').textContent = `${courierCount}টি কুরিয়ার`;
+        }
+
+        // Render Merchant Fraud Reports
+        function renderReports(reports) {
+            const reportsSection = document.getElementById('reportsSection');
+            const reportsList = document.getElementById('reportsList');
+            const countBadge = document.getElementById('reportCountBadge');
+
+            if (!reports || !Array.isArray(reports) || reports.length === 0) {
+                reportsSection.style.display = 'none';
+                return;
+            }
+
+            reportsSection.style.display = 'block';
+            countBadge.textContent = `${reports.length}টি রিপোর্ট`;
+            reportsList.innerHTML = '';
+
+            reports.forEach(rep => {
+                const dateStr = rep.created_at ? new Date(rep.created_at).toLocaleDateString('bn-BD', { year: 'numeric', month: 'long', day: 'numeric' }) : 'তারিখ উল্লেখিত নেই';
+                const courierName = rep.courierName || 'কুরিয়ার রিপোর্ট';
+                const reporter = rep.name || 'মার্চেন্ট';
+                const details = rep.details || 'প্রতারণার অভিযোগ দায়ের করা হয়েছে।';
+
+                const item = document.createElement('div');
+                item.className = 'report-item';
+                item.innerHTML = `
+                    <div class="report-icon-box">⚠️</div>
+                    <div class="report-content">
+                        <div class="report-meta-header">
+                            <span class="report-courier-name">🏢 ${courierName}</span>
+                            <span class="report-reporter">রিপোর্টার: ${reporter}</span>
+                            <span class="report-date">📅 ${dateStr}</span>
+                        </div>
+                        <div class="report-desc">${details}</div>
+                    </div>
+                `;
+                reportsList.appendChild(item);
+            });
+        }
+
+        // Update Bkash Message Template with Merchant's Number
+        function updateBkashTemplate() {
+            const input = document.getElementById('merchantBkashInput');
+            const num = (input && input.value.trim()) ? input.value.trim() : '01XXXXXXXXX';
+            merchantBkash = num;
+            localStorage.setItem('tho_tex_merchant_bkash', num);
+
+            const msgEl = document.getElementById('bkashMessageText');
+            if (msgEl) {
+                msgEl.textContent = `"প্রিয় গ্রাহক, THO TEX থেকে আপনার অর্ডারটি কনফার্ম করতে ডেলিভারি চার্জ বাবদ ৫০০/- টাকা অগ্রিম বিকাশ করতে হবে। বিকাশ পার্সোনাল: ${num}। টাকা পাঠিয়ে লাস্ট ৩ ডিজিট বা ট্রানজেকশন আইডি জানান। ধন্যবাদ!"`;
+            }
+        }
+
+        // Copy text reliably: Android app bridge first, then Web Clipboard API,
+        // then a hidden-textarea fallback (old WebViews / denied permission).
+        async function copyTextToClipboard(text) {
+            try {
+                if (window.Android && typeof window.Android.copyToClipboard === 'function') {
+                    window.Android.copyToClipboard(text);
+                    return true;
+                }
+            } catch (e) { console.warn('Android copy bridge failed', e); }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (e) { console.warn('navigator.clipboard failed, using fallback', e); }
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '0';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                return ok;
+            } catch (e) {
+                console.warn('execCommand copy failed', e);
+                return false;
+            }
+        }
+
+        // Print is a no-op inside the app WebView: copy the report instead.
+        function handlePrint() {
+            if (window.Android) {
+                if (!lastResultData) {
+                    showToast('প্রথমে একটি নম্বর যাচাই করুন');
+                    return;
+                }
+                copyFullReportSummary(true);
+                showToast('অ্যাপে প্রিন্ট করা যায় না — রিপোর্ট কপি করা হয়েছে');
+                return;
+            }
+            window.print();
+        }
+
+        // Copy Bkash SMS to Clipboard
+        function copyBkashMessage() {
+            const msgEl = document.getElementById('bkashMessageText');
+            if (!msgEl) return;
+            const textToCopy = msgEl.textContent.replace(/^"|"$/g, '');
+            copyTextToClipboard(textToCopy).then((ok) => {
+                if (ok) {
+                    showToast('বিকাশ অগ্রিম মেসেজ ক্লিপবোর্ডে কপি হয়েছে!');
+                    playChime('success');
+                } else {
+                    showToast('কপি করা যায়নি — মেসেজটি হাতে লিখে নিন');
+                    playChime('danger');
+                }
+            });
+        }
+
+        // Copy Full Report Summary to share in WhatsApp/Order notes
+        function copyFullReportSummary(quiet) {
+            if (!lastResultData) return;
+            const data = lastResultData.data || {};
+            const summary = data.summary || {};
+            const phone = lastResultData.phone || phoneInput.value;
+            const total = summary.total_parcel || 0;
+            const success = summary.success_parcel || 0;
+            const cancelled = summary.cancelled_parcel || 0;
+            const ratio = summary.success_ratio || 0;
+            const cancelRatio = total > 0 ? Math.round((cancelled / total) * 100) : 0;
+            const repCount = (lastResultData.reports || []).length;
+
+            let riskStatus = 'নিরাপদ কাস্টমার';
+            if (repCount > 0) riskStatus = 'চিহ্নিত ফ্রড / কমপ্লেইনপ্রাপ্ত 🚨';
+            else if (cancelRatio >= 40) riskStatus = 'তীব্র ঝুঁকি (ক্যান্সেল ৪০%+) 🛑 [৫০০ টাকা বিকাশ অগ্রিম বাধ্যতামূলক]';
+            else if (cancelRatio >= 25) riskStatus = 'মাঝারি ঝুঁকি ⚠️';
+            else if (total === 0) riskStatus = 'নতুন নম্বর 🐣';
+
+            const summaryText = `📦 [THO TEX কুরিয়ার ভেরিফিকেশন রিপোর্ট]
+📱 নম্বর: ${phone}
+📊 স্ট্যাটাস: ${riskStatus}
+-------------------------
+🔹 মোট পার্সেল: ${total} টি
+✅ সফল ডেলিভারি: ${success} টি (${ratio}%)
+❌ রিটার্ন/ক্যান্সেল: ${cancelled} টি (${cancelRatio}%)
+🚨 ফ্রড কমপ্লেইন: ${repCount} টি
+-------------------------
+বানিয়েছেঃ THO TEX (প্রতারক চিনুন প্যানেল)`;
+
+            copyTextToClipboard(summaryText).then((ok) => {
+                if (ok) {
+                    if (!quiet) {
+                        showToast('সম্পূর্ণ রিপোর্ট সামারি কপি হয়েছে!');
+                        playChime('success');
+                    }
+                } else {
+                    showToast('কপি করা যায়নি — আবার চেষ্টা করুন');
+                    playChime('danger');
+                }
+            });
+        }
+
+        // UI Helpers
+        function setLoading(isLoading) {
+            const btn = document.getElementById('submitBtn');
+            const text = document.getElementById('btnText');
+            const spinner = document.getElementById('btnSpinner');
+
+            btn.disabled = isLoading;
+            text.style.display = isLoading ? 'none' : 'inline';
+            spinner.style.display = isLoading ? 'inline-block' : 'none';
+        }
+
+        function showError(msg) {
+            const card = document.getElementById('errorCard');
+            const errText = document.getElementById('errorMessage');
+            errText.textContent = msg;
+            card.style.display = 'flex';
+        }
+
+        function hideError() {
+            document.getElementById('errorCard').style.display = 'none';
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        // Recent Searches in LocalStorage
+        function saveRecentSearch(phone) {
+            if (!phone) return;
+            let list = JSON.parse(localStorage.getItem('tho_tex_recent_phones') || '[]');
+            list = list.filter(p => p !== phone);
+            list.unshift(phone);
+            if (list.length > 6) list.pop();
+            localStorage.setItem('tho_tex_recent_phones', JSON.stringify(list));
+            loadRecentSearches();
+        }
+
+        function loadRecentSearches() {
+            const list = JSON.parse(localStorage.getItem('tho_tex_recent_phones') || '[]');
+            const container = document.getElementById('recentSearches');
+            if (list.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            container.style.display = 'flex';
+            container.innerHTML = '<span class="chip-label" style="font-size:12px;">রিসেন্ট:</span>';
+            list.forEach(phone => {
+                const span = document.createElement('span');
+                span.className = 'recent-item';
+                span.textContent = phone;
+                span.onclick = () => {
+                    phoneInput.value = phone;
+                    clearBtn.style.display = 'flex';
+                    handleSearch();
+                };
+                container.appendChild(span);
+            });
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', initSettings);
+    </script>
+</body>
+</html>
