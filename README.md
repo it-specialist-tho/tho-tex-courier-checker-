@@ -7,10 +7,6 @@ A web panel to check courier fraud using a Bangladeshi mobile number.
 - বাতিলের হার ৪০%+ হলে bKash ৫০০ টাকা অগ্রিম মডিউল
 - ডেমো চিপ: fraud / VIP / warning / new
 
-## Live demo
-
-https://tho-tex-courier-checker.vercel.app/
-
 ## নিজের API key দিয়ে চালানো (Run it with your own API key)
 
 এই কোডে **কোনো API key নেই** — key কখনোই repo-তে রাখা হয় না।
