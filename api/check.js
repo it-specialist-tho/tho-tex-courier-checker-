@@ -1,4 +1,4 @@
-// THO TEX - Courier Fraud Checker API (Vercel Serverless Function)
+// THO TEX - Courier Fraud Checker API
 // Proxies to https://api.bdcourier.com/courier-check
 // API key is read from process.env.BDCOURIER_API_KEY - never hardcoded here.
 const API_URL = 'https://api.bdcourier.com/courier-check';
